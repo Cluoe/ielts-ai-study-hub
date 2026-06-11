@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS AI Study Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">AI</div>
+      <div>
+        <h1>IELTS AI Study Hub</h1>
+        <p>雅思学习训练中心</p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="主导航">
+      <button class="nav-btn active" data-view="home">首页</button>
+      <button class="nav-btn" data-view="listening">听力训练</button>
+      <button class="nav-btn" data-view="reading">阅读训练</button>
+      <button class="nav-btn" data-view="writing">写作训练</button>
+      <button class="nav-btn" data-view="speaking">口语训练</button>
+      <button class="nav-btn" data-view="mistakes">错题本</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section id="home" class="view active" aria-labelledby="home-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">今日学习台</p>
+          <h2 id="home-title">把四科训练放在同一个节奏里</h2>
+        </div>
+        <div class="study-stats">
+          <div>
+            <span id="mistake-count">0</span>
+            <small>本地错题</small>
+          </div>
+          <div>
+            <span>4</span>
+            <small>核心模块</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <section class="panel module-panel">
+          <div class="section-title">
+            <h3>训练模块</h3>
+            <span>听说读写</span>
+          </div>
+          <div class="module-grid" id="module-grid">
+            <button class="module-card listening-card" data-view="listening">
+              <span>Listening</span>
+              <strong>听力训练</strong>
+              <small>精听、填空、词汇考法</small>
+            </button>
+            <button class="module-card reading-card" data-view="reading">
+              <span>Reading</span>
+              <strong>阅读训练</strong>
+              <small>机考界面、定位、错因</small>
+            </button>
+            <button class="module-card writing-card" data-view="writing">
+              <span>Writing</span>
+              <strong>写作训练</strong>
+              <small>Task 1 / Task 2 计时自查</small>
+            </button>
+            <button class="module-card speaking-card" data-view="speaking">
+              <span>Speaking</span>
+              <strong>口语训练</strong>
+              <small>Part 1-3 随机题与表达</small>
+            </button>
+          </div>
+        </section>
+
+        <aside class="panel goal-panel">
+          <div class="section-title">
+            <h3>学习目标</h3>
+            <span>Band 7+</span>
+          </div>
+          <ul class="goal-list">
+            <li><strong>听力</strong><span>稳定完成 Section 2-3 信息定位</span></li>
+            <li><strong>阅读</strong><span>把判断题错因压到每套 2 题以内</span></li>
+            <li><strong>写作</strong><span>Task Response 与 Coherence 优先达标</span></li>
+            <li><strong>口语</strong><span>回答扩展到观点、原因、例子三层</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <section class="panel today-panel">
+        <div class="section-title">
+          <h3>今日任务</h3>
+          <span id="task-progress">0/5 完成</span>
+        </div>
+        <div class="task-list" id="today-task-list"></div>
+      </section>
+    </section>
+
+    <section id="listening" class="view" aria-labelledby="listening-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Listening Practice</p>
+          <h2 id="listening-title">雅思风格听力填空</h2>
+        </div>
+        <button class="secondary-btn" data-view="mistakes">查看错题本</button>
+      </div>
+
+      <div class="two-column">
+        <section class="panel">
+          <div class="section-title">
+            <h3>音频播放区</h3>
+            <span>模拟 Section 1</span>
+          </div>
+          <p class="prompt-text" id="listening-context"></p>
+          <div class="audio-box">
+            <button id="play-listening" class="primary-btn">播放音频</button>
+            <button id="stop-listening" class="secondary-btn">停止</button>
+            <div class="audio-track" aria-hidden="true">
+              <div id="audio-progress"></div>
+            </div>
+            <span id="audio-time">00:00</span>
+          </div>
+          <div class="tip-box">
+            播放时请先不看原文，完成题目后再对照听力原文和重点词。
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <h3>题目</h3>
+            <span>填写答案后提交</span>
+          </div>
+          <form id="listening-form" class="question-form"></form>
+          <div class="action-row">
+            <button id="submit-listening" class="primary-btn">提交并判分</button>
+            <button id="reset-listening" class="secondary-btn">重新作答</button>
+          </div>
+          <div id="listening-result" class="result-box hidden"></div>
+        </section>
+      </div>
+
+      <section id="transcript-panel" class="panel transcript-panel hidden">
+        <div class="section-title">
+          <h3>听力原文</h3>
+          <span>点击重点词查看考法</span>
+        </div>
+        <p id="listening-transcript" class="transcript"></p>
+        <div id="word-detail" class="word-detail hidden"></div>
+      </section>
+    </section>
+
+    <section id="reading" class="view" aria-labelledby="reading-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Reading Practice</p>
+          <h2 id="reading-title">雅思机考阅读模拟</h2>
+        </div>
+        <div class="timer-pill">
+          <span>剩余时间</span>
+          <strong id="reading-timer">20:00</strong>
+        </div>
+      </div>
+
+      <div class="reading-toolbar">
+        <button id="start-reading" class="primary-btn">开始计时</button>
+        <button id="pause-reading" class="secondary-btn">暂停</button>
+        <button id="reset-reading" class="secondary-btn">重置</button>
+      </div>
+
+      <div class="reading-shell">
+        <article class="panel reading-article">
+          <div class="section-title">
+            <h3 id="reading-passage-title"></h3>
+            <span>Passage 1</span>
+          </div>
+          <div id="reading-passage"></div>
+        </article>
+
+        <aside class="panel reading-questions">
+          <div class="section-title">
+            <h3>Questions</h3>
+            <span>True / False / Not Given</span>
+          </div>
+          <form id="reading-form" class="question-form"></form>
+          <div class="action-row">
+            <button id="submit-reading" class="primary-btn">提交并判分</button>
+            <button id="clear-reading" class="secondary-btn">清空答案</button>
+          </div>
+        </aside>
+      </div>
+
+      <section id="reading-result" class="panel result-panel hidden"></section>
+    </section>
+
+    <section id="writing" class="view" aria-labelledby="writing-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Writing Practice</p>
+          <h2 id="writing-title">写作计时训练</h2>
+        </div>
+        <div class="timer-pill">
+          <span>写作计时</span>
+          <strong id="writing-timer">20:00</strong>
+        </div>
+      </div>
+
+      <div class="writing-layout">
+        <section class="panel writing-workspace">
+          <div class="task-tabs" role="tablist" aria-label="写作任务">
+            <button class="task-tab active" data-task="task1">Task 1</button>
+            <button class="task-tab" data-task="task2">Task 2</button>
+          </div>
+          <div class="writing-prompt" id="writing-prompt"></div>
+          <div class="writing-controls">
+            <button id="start-writing" class="primary-btn">开始计时</button>
+            <button id="pause-writing" class="secondary-btn">暂停</button>
+            <button id="reset-writing" class="secondary-btn">重置</button>
+          </div>
+          <label class="textarea-label" for="essay-input">作文输入区</label>
+          <textarea id="essay-input" rows="16" placeholder="在这里输入你的作文..."></textarea>
+          <div class="essay-meta">
+            <span id="word-count">0 words</span>
+            <span id="target-count">建议不少于 150 words</span>
+          </div>
+        </section>
+
+        <aside class="panel checklist-panel">
+          <div class="section-title">
+            <h3>自查清单</h3>
+            <span id="checklist-progress">0/5</span>
+          </div>
+          <div id="writing-checklist" class="checklist"></div>
+          <div class="tip-box">
+            先检查任务回应和段落逻辑，再检查语法与词汇。高分作文通常不是堆难词，而是表达准确、推进清楚。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="speaking" class="view" aria-labelledby="speaking-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Speaking Practice</p>
+          <h2 id="speaking-title">口语 Part 1-3 随机训练</h2>
+        </div>
+        <button id="random-speaking" class="primary-btn">随机换题</button>
+      </div>
+
+      <div class="speaking-layout">
+        <section class="panel">
+          <div class="part-switcher" role="tablist" aria-label="口语部分">
+            <button class="part-btn active" data-part="part1">Part 1</button>
+            <button class="part-btn" data-part="part2">Part 2</button>
+            <button class="part-btn" data-part="part3">Part 3</button>
+          </div>
+          <div id="speaking-question" class="speaking-question"></div>
+          <div class="speaking-timers">
+            <div>
+              <span>准备倒计时</span>
+              <strong id="prep-timer">00:15</strong>
+              <button id="start-prep" class="secondary-btn">开始准备</button>
+            </div>
+            <div>
+              <span>回答倒计时</span>
+              <strong id="answer-timer">00:45</strong>
+              <button id="start-answer" class="secondary-btn">开始回答</button>
+            </div>
+          </div>
+          <label class="textarea-label" for="speaking-answer">我的回答文字</label>
+          <textarea id="speaking-answer" rows="10" placeholder="写下你的口语回答要点或完整回答..."></textarea>
+        </section>
+
+        <aside class="panel">
+          <div class="section-title">
+            <h3>参考答案与高级表达</h3>
+            <span>可替换表达</span>
+          </div>
+          <div id="speaking-reference" class="reference-box"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="mistakes" class="view" aria-labelledby="mistakes-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Review Notebook</p>
+          <h2 id="mistakes-title">错题本</h2>
+        </div>
+        <button id="clear-mistakes" class="danger-btn">清空错题</button>
+      </div>
+      <section class="panel">
+        <div class="section-title">
+          <h3>自动保存的错题</h3>
+          <span id="mistake-summary">0 条</span>
+        </div>
+        <div id="mistake-list" class="mistake-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
